@@ -586,7 +586,9 @@ The main ones:
   in beside it like any tab), `tab.close {id?, confirmed?}` (closing the last tab
   closes its space and asks first unless confirmed),
   `tab.rename {id?, name}` ("": its number again), `tab.move {id?, index | by}` (by: places left (-) or right (+), skipping settled tabs as `tab.next` does, wrapping),
-  `tab.select {index | id}`, `tab.next`, `tab.prev`,
+  `tab.select {index | id}`, `tab.next`, `tab.prev`, `tab.last` (the tab you were
+  on before this one, in any space; again goes back. Each tab's `shown_at` is when
+  you last left it; `mod.open:recent` lists them newest first),
   `tab.settle {id?}`, `tab.unsettle {id?}` (index, next and prev
   skip settled tabs).
 - New spaces and tabs are shown at once. `focus: false` on `space.new` or
@@ -910,7 +912,7 @@ has 124 programs (agents, editors, runtimes, tools, databases, infra);
   mod showing it, including images that were missing or invalid on first load.
 - The defaults are mods too, read them as examples: `spaces`, `agents`,
   `tabs` (the tab bar), `menu`, `prompt`, `confirm`, `help`, `toast`,
-  Terminals' `picker`, `peek`, and `pane` (an
+  Terminals' `picker`, `recent` (tabs you were on, newest first), `peek`, and `pane` (an
   example pane header, not used by the default layouts), and `worktree`
   (git worktrees as spaces: the space menu's and the + menu's New worktree,
   Open worktree (the repo's checkouts, filtered; one already shown is gone

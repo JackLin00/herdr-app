@@ -86,6 +86,8 @@ pub struct Model {
     /// The selected space.
     pub active: Option<String>,
     pub recent: Vec<Recent>,
+    /// When the person last moved on from each tab (tab id → ms): `tab.last` and recent lists.
+    pub shown: HashMap<String, u64>,
     /// Each pane's live folder, for its display name.
     pub pane_folders: BTreeMap<String, String>,
     pub agents: HashMap<String, Agent>,
@@ -604,6 +606,26 @@ impl Model {
         })
     }
 
+    /// Notes that the person moved on from a tab it showed until now.
+    pub fn note_left(&mut self, tab: &str, now: u64) {
+        let spaces = &self.spaces;
+        self.shown.retain(|id, _| spaces.iter().any(|p| p.tab(id).is_some()));
+        if self.tab(tab).is_some() {
+            self.shown.insert(tab.to_owned(), now);
+        }
+    }
+
+    /// The tab the person was on before the shown one, in any space: the one
+    /// they left most recently that's still open and not put away.
+    pub fn last_tab(&self) -> Option<String> {
+        let shown = self.active_tab().map(|c| &c.id);
+        self.tabs()
+            .filter(|c| c.settled.is_none() && Some(&c.id) != shown)
+            .filter_map(|c| Some((self.shown.get(&c.id)?, &c.id)))
+            .max()
+            .map(|(_, id)| id.clone())
+    }
+
     /// When something in a tab last changed state, ms (None: nothing since the app started).
     pub fn changed_at(&self, c: &Tab) -> Option<u64> {
         addresses(&c.root).iter().filter_map(|a| self.agents.get(a)).map(|a| a.since).filter(|t| *t > 0).max()
@@ -683,6 +705,7 @@ pub fn space_json(m: &Model, p: &Space, index: usize, branch: Option<&str>, home
                 "settled": c.settled.is_some(),
                 "settled_at": c.settled,
                 "changed_at": m.changed_at(c),
+                "shown_at": m.shown.get(&c.id),
                 "working_since": m.working_since(c),
             })
         })
@@ -860,6 +883,32 @@ mod tests {
         assert_eq!(m.active_tab().map(|c| c.id.as_str()), Some("c2"));
         m.select_tab("c1");
         assert_eq!(m.tab("c1").unwrap().settled, None);
+    }
+
+    #[test]
+    fn last_tab_is_the_one_left_most_recently_in_any_space() {
+        let mut m = model_with_one();
+        m.add_tab("p1", Tab::new("c2", "docs", "x2", "t2"));
+        m.add_space("p2", "web", "/src/web", Tab::new("c3", "deploy", "x3", "t3"));
+        // Nothing left yet.
+        assert_eq!(m.last_tab(), None);
+        // c1 → c3 (another space) → c2: back goes to c3, and from there to c2.
+        m.note_left("c1", 1);
+        m.select_tab("c3");
+        m.note_left("c3", 2);
+        m.select_tab("c2");
+        assert_eq!(m.last_tab().as_deref(), Some("c3"));
+        m.note_left("c2", 3);
+        m.select_tab("c3");
+        assert_eq!(m.last_tab().as_deref(), Some("c2"));
+        // A settled tab is skipped, a closed one forgotten: the one before it.
+        m.settle("c2", 4);
+        assert_eq!(m.last_tab().as_deref(), Some("c1"));
+        m.unsettle("c2");
+        m.remove_tab("c2");
+        m.note_left("c3", 5);
+        assert_eq!(m.last_tab().as_deref(), Some("c1"));
+        assert!(!m.shown.contains_key("c2"));
     }
 
     #[test]

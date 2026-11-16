@@ -233,6 +233,12 @@ Show the previous tab.
 
 No arguments.
 
+## `tab.last`
+
+Show the tab you were on before this one, in any space; again goes back.
+
+No arguments.
+
 ## `pane.zoom`
 
 Show only this pane of its tab, or all again.

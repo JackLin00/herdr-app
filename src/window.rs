@@ -3013,7 +3013,13 @@ impl AppWindow {
             && let Err(error) = self.require_document(space.machine.as_deref())
         { return json!({"error":error}); }
         self.reply = None;
+        let shown = self.model.active_tab().map(|c| c.id.clone());
         self.dispatch(name, &args, person, window, cx);
+        if let Some(was) = shown
+            && self.model.active_tab().is_none_or(|c| c.id != was)
+        {
+            self.model.note_left(&was, model::now_ms());
+        }
         self.flush_documents(false, window, cx);
         self.reply.take().unwrap_or_else(|| json!({ "ok": true }))
     }
@@ -3167,6 +3173,11 @@ impl AppWindow {
                     if let Some(id) = (1..n).map(|k| &p.tabs[step(k)]).find(|c| c.settled.is_none()).map(|c| c.id.clone()) {
                         self.model.select_tab(&id);
                     }
+                }
+            }
+            "tab.last" => {
+                if let Some(id) = self.model.last_tab() {
+                    self.model.select_tab(&id);
                 }
             }
             // ---- panes
