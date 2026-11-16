@@ -124,6 +124,18 @@ jobs:
           cp target/release/herdr-app.exe dist/herdr-app/
           cp assets/icons/herdr-ui-icon-clean.svg dist/herdr-app/herdr-app.svg
           cp LICENSE THIRD-PARTY-NOTICES dist/herdr-app/
+          cp scripts/fork-install.ps1 dist/herdr-app/install.ps1
+          cp scripts/install-windows.ps1 dist/herdr-app/install-files.ps1
+          printf '@echo off\r\npowershell.exe -NoProfile -ExecutionPolicy Bypass -File "%%~dp0install.ps1"\r\npause\r\n' > dist/herdr-app/install.cmd
+      # The packed installer puts the app and its Start menu entry in place.
+      - name: Check the installer
+        shell: pwsh
+        run: |
+          cmd /c "dist\herdr-app\install.cmd < NUL"
+          $exe = Join-Path $env:LOCALAPPDATA "Programs\herdr-app\herdr-app.exe"
+          if (-not (Test-Path $exe)) { throw "the installer left no $exe" }
+          if (-not (Test-Path (Join-Path ([Environment]::GetFolderPath("Programs")) "Herdr.lnk"))) { throw "no Start menu entry" }
+          & $exe --version
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: herdr-app-windows-x86_64
