@@ -23,6 +23,19 @@ env:
   CARGO_INCREMENTAL: "0"
 
 jobs:
+  # The fork's own mods, without a build: fails in a minute.
+  mods:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Bun
+        run: curl -fsSL https://bun.sh/install | bash -s "bun-v1.4.4"
+      - name: Mod tests
+        run: ~/.bun/bin/bun test scripts/quick-commands.test.ts
+
   test:
     runs-on: ubuntu-22.04
     timeout-minutes: 60
