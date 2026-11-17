@@ -44,6 +44,12 @@
           "lone": true
         }
       }
+    },
+    {
+      "id": "quick-commands",
+      "type": "block",
+      "size": { "px": 34 },
+      "content": { "mod": "quick-commands" }
     }
   ]
 }

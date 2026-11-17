@@ -168,6 +168,16 @@
           ]
         },
         {
+          "id": "quick-commands",
+          "type": "block",
+          "size": {
+            "px": 34
+          },
+          "content": {
+            "mod": "quick-commands"
+          }
+        },
+        {
           "id": "status",
           "type": "block",
           "size": {

@@ -176,9 +176,13 @@ agents list on the left, `workspace-chrome`; tabs as pills with a + menu
 that starts a terminal or any installed agent, `new-menu`; panes as cards
 with a header; Files and Changes panels on the right, `files` and
 `changes`, opened from the tab bar and remembered per space (which ones:
-shared `"workspace.panels"`, set by the welcome); a status bar,
+shared `"workspace.panels"`, set by the welcome); a quick commands bar,
+`quick-commands` (node `quick-commands`: a click pastes a saved command into
+the focused terminal and presses Enter with `hc send`, + adds one, a
+right-click edits or deletes it; the list is shared `"quick.commands"`:
+`[{ "name", "command" }]`; `layout.toggle:quick-commands` hides the bar); a status bar,
 `workspace-status`), and as examples `terminals` ("Terminals": tabs in
-the title bar, panes as cards, a space picker) and `win98`
+the title bar, panes as cards, a space picker, the quick commands bar) and `win98`
 ("Herdr 98": a whole desktop in one mod, `win98`). Add a layout by
 writing a new file. The Files panel supports Windows folder paths with spaces,
 parentheses and apostrophes, and preserves Unicode file and folder names
@@ -912,7 +916,7 @@ has 124 programs (agents, editors, runtimes, tools, databases, infra);
   mod showing it, including images that were missing or invalid on first load.
 - The defaults are mods too, read them as examples: `spaces`, `agents`,
   `tabs` (the tab bar), `menu`, `prompt`, `confirm`, `help`, `toast`,
-  Terminals' `picker`, `recent` (tabs you were on, newest first), `peek`, and `pane` (an
+  Terminals' `picker`, `recent` (tabs you were on, newest first), `quick-commands`, `peek`, and `pane` (an
   example pane header, not used by the default layouts), and `worktree`
   (git worktrees as spaces: the space menu's and the + menu's New worktree,
   Open worktree (the repo's checkouts, filtered; one already shown is gone
