@@ -1,7 +1,6 @@
 {
   "id": "root",
   "type": "row",
-  "link_handlers": ["nvim-link"],
   "options": {
     "pane_gaps": {
       "kind": "choice",

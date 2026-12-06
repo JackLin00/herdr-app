@@ -796,7 +796,9 @@ The main ones:
   in beside it like any tab), `tab.close {id?, confirmed?}` (closing the last tab
   closes its space and asks first unless confirmed),
   `tab.rename {id?, name}` ("": its number again), `tab.move {id?, index | by}` (by: places left (-) or right (+), skipping settled tabs as `tab.next` does, wrapping),
-  `tab.select {index | id}`, `tab.next`, `tab.prev`,
+  `tab.select {index | id}`, `tab.next`, `tab.prev`, `tab.last` (the tab you were
+  on before this one, in any space; again goes back. Each tab's `shown_at` is when
+  you last left it; `mod.open:recent` lists them newest first),
   `tab.settle {id?}`, `tab.unsettle {id?}` (index, next and prev
   skip settled tabs).
 - New spaces and tabs are shown at once. `focus: false` on `space.new` or
@@ -1162,7 +1164,7 @@ has 124 programs (agents, editors, runtimes, tools, databases, infra);
   The shipped `spaces`, `agents`, `tabs`, `pane`, `workspace-chrome`,
   and `workspace-status` are available for personal layouts. Other examples
   include `menu`, `prompt`, `confirm`, `help`, `toast`, Terminals'
-  `picker`, `recent` (tabs you were on, newest first), `quick-commands`, `nvim-link` (Ctrl/Cmd-click a file path opens it in a running Neovim at that line, on the machine the terminal runs on; start it there with `nvim --listen "${XDG_RUNTIME_DIR:-/tmp}/herdr-nvim.sock"`, or point `HERDR_NVIM_SOCK` at another socket; with none listening the click opens as usual), `keys-editor` (palette: Edit keyboard shortcuts; click a `global` or `terminal` shortcut, press the new one; it rewrites `keys.json` and refuses taken or program-reserved keys), `peek`, and `worktree` (git worktrees as spaces: the space menu's and the + menu's New worktree,
+  `picker`, `recent` (tabs you were on, newest first), `quick-commands`, `keys-editor` (palette: Edit keyboard shortcuts; click a `global` or `terminal` shortcut, press the new one; it rewrites `keys.json` and refuses taken or program-reserved keys), `peek`, and `worktree` (git worktrees as spaces: the space menu's and the + menu's New worktree,
   Open worktree (the repo's checkouts, filtered; one already shown is gone
   to) and Remove worktree open it as a dialog with props `{space, folder?,
   action: "new" | "open" | "remove"}` (the repo: folder, else where the
