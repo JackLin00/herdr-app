@@ -1162,7 +1162,7 @@ has 124 programs (agents, editors, runtimes, tools, databases, infra);
   The shipped `spaces`, `agents`, `tabs`, `pane`, `workspace-chrome`,
   and `workspace-status` are available for personal layouts. Other examples
   include `menu`, `prompt`, `confirm`, `help`, `toast`, Terminals'
-  `picker`, `recent` (tabs you were on, newest first), `quick-commands`, `nvim-link` (Ctrl/Cmd-click a file path opens it in a running Neovim at that line; start it with `nvim --listen "${XDG_RUNTIME_DIR:-/tmp}/herdr-nvim.sock"`, or point `HERDR_NVIM_SOCK` at another socket; with none listening the click opens as usual), `peek`, and `worktree` (git worktrees as spaces: the space menu's and the + menu's New worktree,
+  `picker`, `recent` (tabs you were on, newest first), `quick-commands`, `nvim-link` (Ctrl/Cmd-click a file path opens it in a running Neovim at that line, on the machine the terminal runs on; start it there with `nvim --listen "${XDG_RUNTIME_DIR:-/tmp}/herdr-nvim.sock"`, or point `HERDR_NVIM_SOCK` at another socket; with none listening the click opens as usual), `peek`, and `worktree` (git worktrees as spaces: the space menu's and the + menu's New worktree,
   Open worktree (the repo's checkouts, filtered; one already shown is gone
   to) and Remove worktree open it as a dialog with props `{space, folder?,
   action: "new" | "open" | "remove"}` (the repo: folder, else where the
