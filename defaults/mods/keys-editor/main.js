@@ -81,7 +81,7 @@ export default class KeysEditor extends View {
           .children(parsed.error ? [div().text_color(t.ansi1).child(parsed.error)] : parsed.rows.map((r, i) => {
             const on = this.editing?.section === r.section && this.editing?.keys === r.keys;
             return h_flex().id(`ke-${i}`).h(32).px(8).rounded(7).items_center().cursor_pointer()
-              .bg(on ? t.selected : undefined)
+              .when(on, el => el.bg(t.selected))
               .hover(s => s.bg(t.hover))
               .on_click(() => { this.editing = r; this.message = ""; this.handle.focus(); cx.notify(); })
               .child(div().w(210).text_color(on ? t.dim : t.accent).child(on ? "press keys…" : r.keys + (r.section === "terminal" ? "  (terminal)" : "")))
