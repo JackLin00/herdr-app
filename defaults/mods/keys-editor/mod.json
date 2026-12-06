@@ -1,0 +1,6 @@
+{
+  "place": "none",
+  "title": "Keyboard shortcuts",
+  "overlay": { "kind": "popup", "at": "top", "offset": 40, "width": 640, "height": 0.8 },
+  "palette": [{ "title": "Edit keyboard shortcuts", "command": "mod.open", "args": { "name": "keys-editor" }, "words": "keys keybindings shortcuts rebind" }]
+}
