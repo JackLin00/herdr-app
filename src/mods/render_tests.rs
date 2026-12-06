@@ -235,6 +235,7 @@ fn module(values: BTreeMap<String, Value>, calls: Rc<RefCell<Calls>>) -> HostMod
             let first = a.get(0).map(from_host).unwrap_or(Value::Null);
             let reply = match name {
                 "readTextFile" if first == "/fixture/app/settings.json" || first == "/fixture/.ssh/config" => Some(Value::Null),
+                "readTextFile" if first == "/fixture/app/keys.json" => Some(json!("{}")),
                 "writeTextFile" if first == "/fixture/app/settings.json" => Some(Value::Null),
                 "readTextFile" => first
                     .as_str()
