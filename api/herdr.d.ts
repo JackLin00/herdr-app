@@ -64,7 +64,7 @@ export function playSound(sound: string): null;
  * Tabs: tab.new {name?, space?, folder?, argv?, task?, focus?} (argv: an agent, task: its first message)
  *   or {name?, space?, mod, props?, focus?} (a tab whose only pane is a mod),
  *   tab.close {id?}, tab.rename {id?, name}, tab.move {id?, index | by} (by: -1 left, 1 right, wrapping), tab.select {index | id},
- *   tab.next, tab.prev.
+ *   tab.next, tab.prev, tab.last (the tab you were on before, in any space).
  * New spaces and tabs take focus by default. Boolean focus: false keeps the shown
  * space, selected tab and keyboard focus; background tabs are appended in creation order.
  * With no space shown, a new space is shown even with focus: false.
@@ -127,6 +127,9 @@ export interface TabInfo {
   settled_at: number | null;
   /** When something in it last changed state (null: nothing since the app started). */
   changed_at: number | null;
+  /** When this screen last showed it and the person moved on to another tab (null: not since the app
+   *  started): newest first is the order of tab.last and the `recent` mod. */
+  shown_at: number | null;
   /** Since when an agent in it has been working, or null. */
   working_since: number | null;
 }
